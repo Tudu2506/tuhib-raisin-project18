@@ -1,0 +1,54 @@
+name: Import verified Tuhib archive
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-tuhib.yml']
+permissions:
+  contents: read
+jobs:
+  import-source:
+    if: github.repository == 'Tudu2506/tuhib-raisin-project18'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Inspect and unpack the verified archive
+        run: |
+          python3 - <<'PY'
+          import hashlib, stat, zipfile
+          from pathlib import Path, PurePosixPath
+          archive = Path('Tuhib_Project18_Source.zip')
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == '7c75a2fe567ff3d024c540b6cb264359a8d6e60983f3d2bec91a56d13bdf08c8'
+          assert not Path('README.md').exists(), 'The project has already been imported'
+          excluded = '.github/workflows/verify.yml'
+          with zipfile.ZipFile(archive) as package:
+              entries = package.infolist()
+              assert len(entries) == len({item.filename for item in entries}) == 122
+              assert package.testzip() is None and excluded in package.namelist()
+              for item in entries:
+                  path = PurePosixPath(item.filename)
+                  assert not path.is_absolute() and '..' not in path.parts and '.git' not in path.parts
+                  assert not stat.S_ISLNK(item.external_attr >> 16)
+                  if item.filename == excluded:
+                      continue
+                  assert not item.filename.startswith('.github/workflows/')
+                  assert not Path(item.filename).exists(), item.filename
+              for item in entries:
+                  if item.filename != excluded:
+                      package.extract(item)
+          for required in ('README.md', 'backend/src/app.js', 'frontend/src/main.tsx', 'ml/eda_raisin.ipynb', 'models/serving.json', 'deliverables/Tuhib_Slide_BaoVe_12Slide.pptx'):
+              assert Path(required).is_file(), required
+          print('Unpacked 121 verified project files; the CI workflow is added separately.')
+          PY
+      - name: Commit the project tree to main
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          test "$(git diff --cached --name-only | wc -l)" -eq 121
+          git commit -m 'Import verified Tuhib Project 18 source and deliverables'
+          git push origin HEAD:refs/heads/main
