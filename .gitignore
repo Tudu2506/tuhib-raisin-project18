@@ -1,0 +1,11 @@
+node_modules/
+frontend/dist/
+.venv/
+__pycache__/
+*.pyc
+.cache/
+data/raw/
+models/*.joblib
+*.log
+.DS_Store
+Thumbs.db

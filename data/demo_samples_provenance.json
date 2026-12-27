@@ -1,0 +1,265 @@
+{
+  "note": "Toàn bộ mẫu demo lấy trực tiếp từ 720 mẫu tập phát triển (development split) của workbook UCI gốc. Không dùng mẫu từ tập test độc lập. Tệp CSV dự đoán chỉ chứa 7 cột đặc trưng; nhãn thật và truy vết lưu tại đây.",
+  "archive_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+  "processed_sha256": "696d21738170389119d131b6ccf9af437e530a67c3adde1c60a165cb6a1f9224",
+  "split_sha256": "69c5adfb1e3d719080ba19adbea6fc4e0d61c75c032629167f28c0907ee525c3",
+  "demo_csv_path": "frontend/public/sample_uci_dev.csv",
+  "demo_csv_sha256": "7c8ff92dddebc6c941c30561150d637f3251c86270d4f398bffe5db00474de85",
+  "form_samples": [
+    {
+      "sample_id": "dev_kecimen_typical",
+      "label_vi": "Kecimen điển hình (UCI thật)",
+      "description": "Mẫu Kecimen thật ở phân vị 20% chu vi trong tập phát triển — dùng minh họa luồng dự đoán 1 mẫu.",
+      "row_id": "r0239",
+      "excel_row": 240,
+      "split": "development",
+      "true_class": "Kecimen",
+      "source_file": "data/raw/Raisin_Dataset/Raisin_Dataset.xlsx",
+      "sheet_name": "Raisin_Grains_Dataset",
+      "archive_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+      "features": {
+        "Area": 41593,
+        "MajorAxisLength": 310.6748925,
+        "MinorAxisLength": 178.3232873,
+        "Eccentricity": 0.818864551,
+        "ConvexArea": 44753,
+        "Extent": 0.572669696,
+        "Perimeter": 870.063
+      }
+    },
+    {
+      "sample_id": "dev_besni_typical",
+      "label_vi": "Besni điển hình (UCI thật)",
+      "description": "Mẫu Besni thật ở phân vị 80% chu vi trong tập phát triển — dùng đối chiếu trực tiếp hai giống.",
+      "row_id": "r0882",
+      "excel_row": 883,
+      "split": "development",
+      "true_class": "Besni",
+      "source_file": "data/raw/Raisin_Dataset/Raisin_Dataset.xlsx",
+      "sheet_name": "Raisin_Grains_Dataset",
+      "archive_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+      "features": {
+        "Area": 150420,
+        "MajorAxisLength": 607.7096735,
+        "MinorAxisLength": 316.8097244,
+        "Eccentricity": 0.853362761,
+        "ConvexArea": 153905,
+        "Extent": 0.642408712,
+        "Perimeter": 1557.266
+      }
+    },
+    {
+      "sample_id": "dev_borderline_case",
+      "label_vi": "Mẫu vùng trung gian (UCI thật)",
+      "description": "Mẫu thật gần trung vị chu vi của tập phát triển — minh họa vùng hai giống dễ chồng lấn hình học.",
+      "row_id": "r0109",
+      "excel_row": 110,
+      "split": "development",
+      "true_class": "Kecimen",
+      "source_file": "data/raw/Raisin_Dataset/Raisin_Dataset.xlsx",
+      "sheet_name": "Raisin_Grains_Dataset",
+      "archive_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+      "features": {
+        "Area": 82826,
+        "MajorAxisLength": 396.7059122,
+        "MinorAxisLength": 269.7628551,
+        "Eccentricity": 0.733205484,
+        "ConvexArea": 84981,
+        "Extent": 0.745434745,
+        "Perimeter": 1115.811
+      }
+    }
+  ],
+  "batch_csv_samples": [
+    {
+      "csv_data_row": 1,
+      "row_id": "r0258",
+      "excel_row": 259,
+      "split": "development",
+      "true_class": "Kecimen",
+      "source_file": "data/raw/Raisin_Dataset/Raisin_Dataset.xlsx",
+      "sheet_name": "Raisin_Grains_Dataset",
+      "archive_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+      "features": {
+        "Area": 43743,
+        "MajorAxisLength": 300.906335,
+        "MinorAxisLength": 185.8512318,
+        "Eccentricity": 0.786462407,
+        "ConvexArea": 44836,
+        "Extent": 0.670082721,
+        "Perimeter": 802.261
+      }
+    },
+    {
+      "csv_data_row": 2,
+      "row_id": "r0471",
+      "excel_row": 472,
+      "split": "development",
+      "true_class": "Besni",
+      "source_file": "data/raw/Raisin_Dataset/Raisin_Dataset.xlsx",
+      "sheet_name": "Raisin_Grains_Dataset",
+      "archive_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+      "features": {
+        "Area": 65253,
+        "MajorAxisLength": 418.9978869,
+        "MinorAxisLength": 205.7561847,
+        "Eccentricity": 0.871121605,
+        "ConvexArea": 69700,
+        "Extent": 0.66625485,
+        "Perimeter": 1075.404
+      }
+    },
+    {
+      "csv_data_row": 3,
+      "row_id": "r0103",
+      "excel_row": 104,
+      "split": "development",
+      "true_class": "Kecimen",
+      "source_file": "data/raw/Raisin_Dataset/Raisin_Dataset.xlsx",
+      "sheet_name": "Raisin_Grains_Dataset",
+      "archive_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+      "features": {
+        "Area": 57808,
+        "MajorAxisLength": 309.9716571,
+        "MinorAxisLength": 241.3665105,
+        "Eccentricity": 0.627430162,
+        "ConvexArea": 58954,
+        "Extent": 0.710346522,
+        "Perimeter": 911.857
+      }
+    },
+    {
+      "csv_data_row": 4,
+      "row_id": "r0870",
+      "excel_row": 871,
+      "split": "development",
+      "true_class": "Besni",
+      "source_file": "data/raw/Raisin_Dataset/Raisin_Dataset.xlsx",
+      "sheet_name": "Raisin_Grains_Dataset",
+      "archive_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+      "features": {
+        "Area": 77622,
+        "MajorAxisLength": 460.1429023,
+        "MinorAxisLength": 226.581322,
+        "Eccentricity": 0.870360472,
+        "ConvexArea": 82990,
+        "Extent": 0.651213128,
+        "Perimeter": 1205.141
+      }
+    },
+    {
+      "csv_data_row": 5,
+      "row_id": "r0166",
+      "excel_row": 167,
+      "split": "development",
+      "true_class": "Kecimen",
+      "source_file": "data/raw/Raisin_Dataset/Raisin_Dataset.xlsx",
+      "sheet_name": "Raisin_Grains_Dataset",
+      "archive_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+      "features": {
+        "Area": 59970,
+        "MajorAxisLength": 353.0016249,
+        "MinorAxisLength": 219.6829418,
+        "Eccentricity": 0.782756248,
+        "ConvexArea": 61834,
+        "Extent": 0.755822747,
+        "Perimeter": 978.631
+      }
+    },
+    {
+      "csv_data_row": 6,
+      "row_id": "r0487",
+      "excel_row": 488,
+      "split": "development",
+      "true_class": "Besni",
+      "source_file": "data/raw/Raisin_Dataset/Raisin_Dataset.xlsx",
+      "sheet_name": "Raisin_Grains_Dataset",
+      "archive_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+      "features": {
+        "Area": 106312,
+        "MajorAxisLength": 464.3323636,
+        "MinorAxisLength": 295.3167921,
+        "Eccentricity": 0.771686556,
+        "ConvexArea": 111089,
+        "Extent": 0.729683725,
+        "Perimeter": 1306.455
+      }
+    },
+    {
+      "csv_data_row": 7,
+      "row_id": "r0204",
+      "excel_row": 205,
+      "split": "development",
+      "true_class": "Kecimen",
+      "source_file": "data/raw/Raisin_Dataset/Raisin_Dataset.xlsx",
+      "sheet_name": "Raisin_Grains_Dataset",
+      "archive_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+      "features": {
+        "Area": 73193,
+        "MajorAxisLength": 401.072302,
+        "MinorAxisLength": 235.8289934,
+        "Eccentricity": 0.808863683,
+        "ConvexArea": 75563,
+        "Extent": 0.740115679,
+        "Perimeter": 1050.909
+      }
+    },
+    {
+      "csv_data_row": 8,
+      "row_id": "r0761",
+      "excel_row": 762,
+      "split": "development",
+      "true_class": "Besni",
+      "source_file": "data/raw/Raisin_Dataset/Raisin_Dataset.xlsx",
+      "sheet_name": "Raisin_Grains_Dataset",
+      "archive_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+      "features": {
+        "Area": 132730,
+        "MajorAxisLength": 535.980907,
+        "MinorAxisLength": 324.95892,
+        "Eccentricity": 0.795244976,
+        "ConvexArea": 139810,
+        "Extent": 0.688558608,
+        "Perimeter": 1475.658
+      }
+    },
+    {
+      "csv_data_row": 9,
+      "row_id": "r0045",
+      "excel_row": 46,
+      "split": "development",
+      "true_class": "Kecimen",
+      "source_file": "data/raw/Raisin_Dataset/Raisin_Dataset.xlsx",
+      "sheet_name": "Raisin_Grains_Dataset",
+      "archive_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+      "features": {
+        "Area": 77310,
+        "MajorAxisLength": 436.5298989,
+        "MinorAxisLength": 228.2803725,
+        "Eccentricity": 0.852367489,
+        "ConvexArea": 80138,
+        "Extent": 0.631720869,
+        "Perimeter": 1141.189
+      }
+    },
+    {
+      "csv_data_row": 10,
+      "row_id": "r0679",
+      "excel_row": 680,
+      "split": "development",
+      "true_class": "Besni",
+      "source_file": "data/raw/Raisin_Dataset/Raisin_Dataset.xlsx",
+      "sheet_name": "Raisin_Grains_Dataset",
+      "archive_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+      "features": {
+        "Area": 182788,
+        "MajorAxisLength": 621.2067629,
+        "MinorAxisLength": 379.4244465,
+        "Eccentricity": 0.791795655,
+        "ConvexArea": 188848,
+        "Extent": 0.733060891,
+        "Perimeter": 1679.075
+      }
+    }
+  ]
+}

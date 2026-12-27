@@ -1,0 +1,107 @@
+{
+  "warning": "ĐÂY LÀ CÁC CA KIỂM THỬ KỸ THUẬT TẠO TỪ BẢN SAO MẪU THẬT TẬP PHÁT TRIỂN. TUYỆT ĐỐI KHÔNG ĐƯA VÀO HUẤN LUYỆN, ĐÁNH GIÁ MÔ HÌNH HAY DEMO DỰ ĐOÁN THÔNG THƯỜNG.",
+  "cases": [
+    {
+      "test_id": "tech_major_lt_minor",
+      "is_technical_test": true,
+      "title": "Vi phạm trục lớn < trục nhỏ",
+      "source_row_id": "r0239",
+      "source_excel_row": 240,
+      "source_split": "development",
+      "modified_field": "MajorAxisLength",
+      "original_value": 310.6748925,
+      "modified_value": 128.32,
+      "expected_http": 422,
+      "expected_behavior": "Từ chối HTTP 422 với thông báo MajorAxisLength >= MinorAxisLength",
+      "purpose": "Kiểm thử ràng buộc hình học giữa trục lớn và trục nhỏ.",
+      "features": {
+        "Area": 41593,
+        "MajorAxisLength": 128.32,
+        "MinorAxisLength": 178.3232873,
+        "Eccentricity": 0.818864551,
+        "ConvexArea": 44753,
+        "Extent": 0.572669696,
+        "Perimeter": 870.063
+      }
+    },
+    {
+      "test_id": "tech_convex_lt_area",
+      "is_technical_test": true,
+      "title": "Vi phạm bao lồi < diện tích",
+      "source_row_id": "r0239",
+      "source_excel_row": 240,
+      "source_split": "development",
+      "modified_field": "ConvexArea",
+      "original_value": 44753,
+      "modified_value": 40593,
+      "expected_http": 422,
+      "expected_behavior": "Từ chối HTTP 422 với thông báo ConvexArea >= Area",
+      "purpose": "Kiểm thử ràng buộc hình học giữa diện tích bao lồi và diện tích vùng.",
+      "features": {
+        "Area": 41593,
+        "MajorAxisLength": 310.6748925,
+        "MinorAxisLength": 178.3232873,
+        "Eccentricity": 0.818864551,
+        "ConvexArea": 40593,
+        "Extent": 0.572669696,
+        "Perimeter": 870.063
+      }
+    },
+    {
+      "test_id": "tech_eccentricity_gt_1",
+      "is_technical_test": true,
+      "title": "Vi phạm miền Eccentricity > 1",
+      "source_row_id": "r0239",
+      "source_excel_row": 240,
+      "source_split": "development",
+      "modified_field": "Eccentricity",
+      "original_value": 0.818864551,
+      "modified_value": 1.25,
+      "expected_http": 422,
+      "expected_behavior": "Từ chối HTTP 422 vì Eccentricity nằm ngoài [0, 1]",
+      "purpose": "Kiểm thử validation biên miền giá trị đặc trưng.",
+      "features": {
+        "Area": 41593,
+        "MajorAxisLength": 310.6748925,
+        "MinorAxisLength": 178.3232873,
+        "Eccentricity": 1.25,
+        "ConvexArea": 44753,
+        "Extent": 0.572669696,
+        "Perimeter": 870.063
+      }
+    },
+    {
+      "test_id": "tech_ood_range_warning",
+      "is_technical_test": true,
+      "title": "Hợp lệ hình học nhưng ngoài miền quan sát (OOD)",
+      "source_row_id": "r0239",
+      "source_excel_row": 240,
+      "source_split": "development",
+      "modified_field": "Area, ConvexArea, MajorAxisLength, Perimeter",
+      "original_value": {
+        "Area": 41593,
+        "ConvexArea": 44753,
+        "MajorAxisLength": 310.6748925,
+        "Perimeter": 870.063
+      },
+      "modified_value": {
+        "Area": 270304,
+        "ConvexArea": 319949,
+        "MajorAxisLength": 1146.89,
+        "Perimeter": 3102.42
+      },
+      "expected_http": 200,
+      "expected_behavior": "Trả dự đoán HTTP 200 kèm oodWarnings cảnh báo các trường vượt max tập phát triển",
+      "purpose": "Kiểm thử phần mở rộng cảnh báo ngoài miền quan sát (không thay đổi nhãn/xác suất).",
+      "features": {
+        "Area": 270304,
+        "MajorAxisLength": 1146.89,
+        "MinorAxisLength": 178.3232873,
+        "Eccentricity": 0.818864551,
+        "ConvexArea": 319949,
+        "Extent": 0.572669696,
+        "Perimeter": 3102.42
+      }
+    }
+  ]
+}

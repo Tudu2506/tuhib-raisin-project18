@@ -1,0 +1,100 @@
+{
+  "source_sha256": "5d516c040923fd154ecf85e31b6e1b5a096724fa0e68d588c33fb5a2f0c3e5db",
+  "workbook": "data/raw/Raisin_Dataset/Raisin_Dataset.xlsx",
+  "sheet": "Raisin_Grains_Dataset",
+  "rows": 900,
+  "features": [
+    "Area",
+    "MajorAxisLength",
+    "MinorAxisLength",
+    "Eccentricity",
+    "ConvexArea",
+    "Extent",
+    "Perimeter"
+  ],
+  "dtypes": {
+    "Area": "int64",
+    "MajorAxisLength": "float64",
+    "MinorAxisLength": "float64",
+    "Eccentricity": "float64",
+    "ConvexArea": "int64",
+    "Extent": "float64",
+    "Perimeter": "float64",
+    "Class": "object"
+  },
+  "class_counts": {
+    "Kecimen": 450,
+    "Besni": 450
+  },
+  "missing": {
+    "Area": 0,
+    "MajorAxisLength": 0,
+    "MinorAxisLength": 0,
+    "Eccentricity": 0,
+    "ConvexArea": 0,
+    "Extent": 0,
+    "Perimeter": 0,
+    "Class": 0
+  },
+  "duplicate_rows_surplus": 0,
+  "duplicate_feature_rows": 0,
+  "conflicting_label_groups": 0,
+  "invalid_geometry_excel_rows": [],
+  "iqr_outlier_summary_informational_only": {
+    "Area": {
+      "count": 41,
+      "lower_fence": -9172.375,
+      "upper_fence": 173548.625,
+      "min": 25387.0,
+      "max": 235047.0
+    },
+    "MajorAxisLength": {
+      "count": 17,
+      "lower_fence": 122.3267235374999,
+      "upper_fence": 717.3031882375001,
+      "min": 225.629541,
+      "max": 997.2919406
+    },
+    "MinorAxisLength": {
+      "count": 26,
+      "lower_fence": 127.94495428749994,
+      "upper_fence": 371.0547467875001,
+      "min": 143.7108718,
+      "max": 492.2752785
+    },
+    "Eccentricity": {
+      "count": 43,
+      "lower_fence": 0.5905590993750001,
+      "upper_fence": 0.9937781783749999,
+      "min": 0.348729642,
+      "max": 0.96212444
+    },
+    "ConvexArea": {
+      "count": 42,
+      "lower_fence": -8780.5,
+      "upper_fence": 178669.5,
+      "min": 26139.0,
+      "max": 278217.0
+    },
+    "Extent": {
+      "count": 21,
+      "lower_fence": 0.574685616,
+      "upper_fence": 0.831174898,
+      "min": 0.379856115,
+      "max": 0.835454545
+    },
+    "Perimeter": {
+      "count": 17,
+      "lower_fence": 453.44224999999994,
+      "upper_fence": 1821.3582500000002,
+      "min": 619.074,
+      "max": 2697.753
+    }
+  },
+  "removed_rows": [],
+  "changes": "No rows removed or values modified. Outlier counts are recorded for transparency only.",
+  "limitations": [
+    "No original fruit/batch IDs; dependence beyond identical feature vectors cannot be ruled out.",
+    "No statistical outlier removal; model selection and OOD thresholds use development data only."
+  ]
+}

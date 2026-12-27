@@ -1,0 +1,26 @@
+* text=auto
+*.json text eol=crlf
+*.csv text eol=crlf
+*.py text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.zip binary
+*.xlsx binary
+*.png binary
+*.jpg binary
+*.docx binary
+*.pptx binary
+*.pdf binary
+
+# Preserve the exact bytes covered by the frozen experiment checksums.
+ml/protocol.json -text
+data/splits.json -text
+data/processed/raisin.csv -text
+models/*.json -text
+reports/error_group_boundaries.json -text
+reports/test_predictions.csv -text
+frontend/public/sample_uci_dev.csv -text
