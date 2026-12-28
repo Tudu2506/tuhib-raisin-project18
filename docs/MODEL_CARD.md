@@ -53,4 +53,4 @@
 - Tập dữ liệu nhỏ (900 mẫu) từ một nguồn duy nhất, thiếu ID quả/lô để kiểm tra phụ thuộc nhóm.
 - Xác suất lá chưa được hiệu chuẩn (Platt / Isotonic).
 - Cảnh báo OOD chỉ kiểm tra đơn biến; chưa thay thế phát hiện OOD đa biến.
-- Chưa kiểm thử trên dữ liệu dây chuyền thực tế hoặc trên một máy vật lý thứ hai.
+- Chưa kiểm thử trên dữ liệu dây chuyền sản xuất thực tế.

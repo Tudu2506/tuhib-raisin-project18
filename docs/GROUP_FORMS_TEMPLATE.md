@@ -14,7 +14,8 @@
 | Thành viên 2 | **Trần Đức Hiệp** — MSSV: `12424010` |
 | Hồ sơ GitHub do Đỗ Ngọc Tú cung cấp | [Tudu2506](https://github.com/Tudu2506) |
 | Kho mã nguồn Project 18 | [Tudu2506/tuhib-raisin-project18](https://github.com/Tudu2506/tuhib-raisin-project18) (riêng tư) |
-| Minh chứng đóng góp của từng thành viên | Bổ sung liên kết commit/PR thực tế |
+| Minh chứng mã nguồn và kiểm thử | [Mã nguồn đã kiểm thử](https://github.com/Tudu2506/tuhib-raisin-project18/tree/1cd99e5bf8e42b92f99499a20e1420c09ca79833), [kết quả GitHub Actions](https://github.com/Tudu2506/tuhib-raisin-project18/actions/runs/52128756112) |
+| Minh chứng đóng góp của từng thành viên | Mỗi sinh viên bổ sung việc đã làm cùng commit, PR hoặc tệp có thể đối chiếu |
 
 ## 2. Bảng phân công công việc (đảm bảo cả hai cùng làm ML và Web/Báo cáo)
 
@@ -39,6 +40,8 @@
 | Tuần 5 | `[Sinh viên tự điền]` | API Node.js, parity, web Tuhib & test | `[ ]` | `[ ]` | `[Sinh viên tự điền]` | `[ ]` |
 | Tuần 6 | `[Sinh viên tự điền]` | Tái lập máy sạch, báo cáo, slide & diễn tập | `[ ]` | `[ ]` | `[Sinh viên tự điền]` | `[ ]` |
 
+Viết mỗi mục theo mẫu `[Khoảng ngày] · [Người thực hiện] · [Việc đã làm] · [Kết quả] · [Link hoặc tệp minh chứng]`. Ví dụ minh họa cách ghi `[Tuần thực tế] · [Tên người thực hiện] · Kiểm tra chia tập · Đối chiếu danh sách ID của tập phát triển và tập test · [Log hoặc commit thật]`. Nếu chỉ nhớ gần đúng thời gian, điền vào cột giờ ước lượng.
+
 ## 4. Tự đánh giá đóng góp cá nhân
 
 | Tiêu chí | Đỗ Ngọc Tú (`12424032`) | Trần Đức Hiệp (`12424010`) |
@@ -51,19 +54,19 @@
 
 ## 5. Biên bản chạy tái lập trên máy vật lý sạch thứ hai
 
-> Ghi chú: Hệ thống đã chạy tái lập cô lập trong **một thư mục sạch trên cùng máy** (xem `reports/reproduction.json`). Mục dưới đây dành để ghi kết quả khi hai sinh viên kiểm chứng trên **một máy tính khác**.
+> Lần tái lập tự động đã đạt trên Ubuntu và Windows tại commit `1cd99e5`. Mỗi runner đã chạy đủ 575 lượt huấn luyện và khớp 7 phép so sánh. Bảng phía dưới ghi riêng ngày chạy, log và xác nhận trên máy vật lý do nhóm sử dụng. [Kết quả GitHub Actions](https://github.com/Tudu2506/tuhib-raisin-project18/actions/runs/52128756112)
 
 | Mục kiểm tra | Kết quả thực tế |
 |---|---|
-| Người thực hiện / Ngày giờ | `[Sinh viên tự điền — chưa có bằng chứng]` |
-| Hệ điều hành / CPU / RAM | `[Sinh viên tự điền]` |
+| Người thực hiện / Ngày giờ | `[Sinh viên tự điền]` |
+| Hệ điều hành / CPU / RAM | `[Điền hệ điều hành, CPU và RAM từ máy đã dùng]` |
 | Phiên bản Git / Node.js / Python | `[Sinh viên tự điền]` |
 | Commit đã checkout | `[Sinh viên tự điền]` |
-| `npm ci` & `npm run build` | `[ ] Đạt / [ ] Lỗi (dán log)` |
-| `npm run verify` | `[ ] Đạt / [ ] Lỗi (dán log)` |
-| Tải & đối chiếu SHA-256 dữ liệu UCI | `[ ] Khớp / [ ] Khác` |
-| `scripts/reproduce.py` (tái lập ML) | `[ ] Đạt / [ ] Lỗi` |
-| Checksum mô hình & metric test trùng khớp | `[ ] Khớp / [ ] Khác` |
+| `npm ci` & `npm run build` | `[ ] Đạt / [ ] Lỗi` · [Đính kèm log] |
+| `npm run verify` | `[ ] Đạt / [ ] Lỗi` · [Đính kèm log] |
+| Tải & đối chiếu SHA-256 dữ liệu UCI | `[ ] Khớp / [ ] Khác` · [Đính kèm kết quả] |
+| `scripts/reproduce.py` (tái lập ML) | `[ ] Đạt / [ ] Lỗi` · [Đính kèm đầu ra tái lập] |
+| Checksum mô hình & metric test trùng khớp | `[ ] Khớp / [ ] Khác` · [Đính kèm kết quả] |
 | Nhận xét & chữ ký xác nhận | `[Sinh viên tự điền]` |
 
 ## 6. Biên bản diễn tập
@@ -71,8 +74,8 @@
 | Nội dung | Ghi sau khi diễn tập |
 |---|---|
 | Ngày, máy sử dụng và người tham gia | [Chưa ghi nhận] |
-| Phần trình bày của Tú | [Giờ bắt đầu, giờ kết thúc] |
-| Phần trình bày của Hiệp và demo | [Giờ bắt đầu, giờ kết thúc] |
+| Phần trình bày của Hiệp (Nửa 1, Slides 1–7) | [Giờ bắt đầu, giờ kết thúc] |
+| Phần trình bày của Tú và demo (Nửa 2, Slides 8–12) | [Giờ bắt đầu, giờ kết thúc] |
 | Thời lượng demo trực tiếp | [Số phút thực tế, yêu cầu 5–7 phút] |
 | Tổng thời lượng | [Số phút thực tế, yêu cầu 12–15 phút] |
 | Ca demo đã chạy và vấn đề phát hiện | [Mẫu đơn, CSV, dữ liệu lỗi, OOD và nội dung cần sửa] |

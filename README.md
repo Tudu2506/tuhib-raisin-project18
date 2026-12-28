@@ -22,7 +22,7 @@ Mô hình đang phục vụ: **`tuhib-raisin-1-fe3677bd45ef`** (cây quyết đ�
 - Ma trận nhầm lẫn trên test (`n = 180`, thứ tự `Kecimen / Besni`): `[[75, 15], [14, 76]]`.
 - Đối chiếu Python ↔ Node.js (`reports/parity.json`): **3.192 ca** (`2.880` dòng thật tập phát triển + `312` ca kỹ thuật gần ngưỡng float32), **0 lệch nhãn**, **sai số xác suất tối đa `0`**.
 - Benchmark độ trễ HTTP cục bộ (`reports/performance.json`, CPU `Intel Core i7-14650HX`, Node `v26.13.1`, lặp mẫu thật `r0239`): `batch_size = 1` đạt **p95 `0.952 ms`** (median `0.513 ms`); `batch_size = 1000` đạt **p95 `6.362 ms`** (median `4.502 ms`).
-- CI workflow [`.github/workflows/verify.yml`](.github/workflows/verify.yml) đã được cấu hình trong mã nguồn (Ubuntu/Node 22.12 và Windows/Node 24.13, Python 3.12), nhưng **chưa chạy remote trên GitHub Actions**.
+- GitHub Actions đã đạt trên Ubuntu và Windows tại commit `1cd99e5`. Mỗi runner thực hiện 28 kiểm thử, đối chiếu 3.192 ca Python–Node và tái lập 575 lượt huấn luyện với 7 phép so sánh. [Kết quả GitHub Actions](https://github.com/Tudu2506/tuhib-raisin-project18/actions/runs/52128756112)
 
 ## 2. Chạy ứng dụng từ máy mới
 
@@ -33,12 +33,12 @@ Yêu cầu: **Node.js ≥ 22.12** và **Python 3.12**.
 npm ci
 npm run verify
 
-# 2. Chạy bản đóng gói (Node phục vụ cả web và API tại cổng 4000)
+# 2. Chạy bản đóng gói tại cổng mặc định 4000
 npm run build
 npm start
 ```
 
-Mở trình duyệt tại `http://127.0.0.1:4000`. Khi phát triển giao diện nóng:
+Mở trình duyệt tại `http://127.0.0.1:4000`. Trên Windows có thể nhấp đúp `start.bat` và dùng URL in trong cửa sổ lệnh nếu cổng mặc định đang bận. Khi phát triển giao diện, chạy lệnh sau.
 
 ```sh
 npm run dev
@@ -126,11 +126,11 @@ frontend/                              React + TypeScript + Vite (Tuhib — bố
 shared/                                Schema 7 đặc trưng dùng chung giữa Python, Backend và Frontend
 docs/                                  PROJECT_BRIEF, KE_HOACH_VA_RUBRIC, DATA_CARD, MODEL_CARD, BAO_CAO_TUHIB, CAU_TRA_LOI_KIEN_THUC_BAO_VE, DEMO_SCRIPT & GROUP_FORMS_TEMPLATE
 deliverables/                          Báo cáo DOCX/PDF và Slide 12 trang PPTX
-scripts/                               reproduce.py, benchmark.mjs, check-parity.mjs, capture_ui.mjs, build_report.py, build_report_pdf.py, build_slides.py
+scripts/                               reproduce.py, benchmark.mjs, check-parity.mjs, capture_ui.mjs, launch.mjs
 ```
 
 ## 6. Nguồn dữ liệu & khai báo sử dụng AI
 
 - Nguồn dữ liệu: Çinar, İ., Koklu, M., & Tasdemir, S. (2020). *Raisin [Dataset].* UCI Machine Learning Repository (ID 850, CC BY 4.0). DOI: https://doi.org/10.24432/C5660T.
 - Công cụ AI đã được sử dụng để hỗ trợ thiết kế cấu trúc mã nguồn, tái lập script thực nghiệm, sinh biểu mẫu tài liệu, báo cáo và slide. Toàn bộ số liệu, checksum, kết quả kiểm thử tự động, đối chiếu Python–Node và ảnh giao diện đều được sinh và kiểm chứng từ lần chạy thực tế trên workspace này.
-- Các mục cần hai sinh viên tự bổ sung trước khi nộp chính thức (xem [`docs/GROUP_FORMS_TEMPLATE.md`](docs/GROUP_FORMS_TEMPLATE.md)): lịch sử Git commit của cả hai thành viên, bảng phân công & nhật ký 6 tuần thực tế, biên bản chạy kiểm chứng trên một máy vật lý thứ hai và cập nhật thời lượng diễn tập thuyết trình thật.
+- Các mục cần hai sinh viên tự bổ sung trước khi nộp chính thức (xem [`docs/GROUP_FORMS_TEMPLATE.md`](docs/GROUP_FORMS_TEMPLATE.md)): lịch sử Git commit của cả hai thành viên, bảng phân công & nhật ký 6 tuần thực tế, log, thông tin máy và chữ ký cho biên bản máy vật lý thứ hai và cập nhật thời lượng diễn tập thuyết trình thật.

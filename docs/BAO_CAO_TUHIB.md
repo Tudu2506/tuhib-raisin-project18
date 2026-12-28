@@ -48,9 +48,9 @@ Trong 23 ứng viên (575 lượt fit), cây quyết định cắt tỉa `ccp_al
   - `batch_size = 1`: median `0.513 ms`, **p95 `0.952 ms`** (min `0.413 ms`, max `0.956 ms`).
   - `batch_size = 1000`: median `4.502 ms`, **p95 `6.362 ms`** (min `3.845 ms`, max `7.363 ms`).
 - **Kiểm thử tự động:** `10/10` Python unittest · `8/8` frontend · `9/9` backend · `tsc --noEmit` + `vite build` · chụp ảnh thật desktop (`1440×920`) & mobile (`375×812`) không tràn ngang.
-- **Tái lập cô lập:** Đạt `7/7` phép kiểm trong thư mục sạch cô lập trên cùng máy (`reports/reproduction.json`). Chưa có xác nhận trên máy vật lý thứ hai.
+- **Tái lập cô lập & máy thứ hai:** Đạt `7/7` phép kiểm trong thư mục sạch cô lập trên cùng máy (`reports/reproduction.json`). Lần chạy tự động trên Ubuntu và Windows cũng đạt cả hai job tại commit `1cd99e5`. Biên bản máy vật lý thứ hai còn chờ thông tin, log và chữ ký của nhóm. [Kết quả GitHub Actions](https://github.com/Tudu2506/tuhib-raisin-project18/actions/runs/52128756112)
 
 ## 4. Giới hạn & Khai báo sử dụng AI
 
 - Chỉ hỗ trợ sàng lọc tham khảo (không tự động loại sản phẩm); không nhận ảnh thô; 900 mẫu 1 nguồn thiếu ID lô; xác suất chưa hiệu chuẩn; OOD mới kiểm tra đơn biến.
-- AI đã hỗ trợ thiết kế mã nguồn, chạy script tái lập/parity/benchmark và sinh bản thảo báo cáo/slide; mọi số liệu đều kiểm chứng từ tệp JSON/CSV thật. Các bằng chứng cá nhân (nhật ký 6 tuần, phân công thật, Git commits, biên bản máy khác) để trống có đánh dấu tại [`docs/GROUP_FORMS_TEMPLATE.md`](GROUP_FORMS_TEMPLATE.md).
+- AI đã hỗ trợ thiết kế mã nguồn, chạy script tái lập/parity/benchmark và sinh bản thảo báo cáo/slide; mọi số liệu đều kiểm chứng từ tệp JSON/CSV thật. Các bằng chứng cá nhân (nhật ký 6 tuần, phân công thật, Git commits, thông số chi tiết và chữ ký máy vật lý thứ hai) để trống có đánh dấu tại [`docs/GROUP_FORMS_TEMPLATE.md`](GROUP_FORMS_TEMPLATE.md).
