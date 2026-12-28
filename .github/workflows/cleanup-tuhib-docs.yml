@@ -1,0 +1,59 @@
+name: Clean Tuhib presentation drafts
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  cleanup:
+    if: github.repository == 'Tudu2506/tuhib-raisin-project18' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Remove superseded presentation materials
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from io import BytesIO
+
+          old = 'https://github.com/Tudu2506/tuhib-raisin-project18/blob/main/docs/DEMO_SCRIPT_AND_SPEAKER_NOTES.md'
+          new = 'https://github.com/Tudu2506/tuhib-raisin-project18/blob/main/deliverables/Tuhib_Slide_BaoVe_12Slide.pptx'
+          report = Path('docs/GROUP_FORMS_TEMPLATE.md')
+          text = report.read_text(encoding='utf-8')
+          for before, after in (
+              ('[Kịch bản thuyết trình](DEMO_SCRIPT_AND_SPEAKER_NOTES.md)', '[Slide bảo vệ](../deliverables/Tuhib_Slide_BaoVe_12Slide.pptx)'),
+              (f'[Kịch bản demo và ghi chú thuyết trình]({old})', f'[Slide bảo vệ](../deliverables/Tuhib_Slide_BaoVe_12Slide.pptx)'),
+          ):
+              assert text.count(before) == 1, before
+              text = text.replace(before, after)
+          report.write_text(text, encoding='utf-8')
+
+          dossier = Path('deliverables/Tuhib-Ho-So-Nhom-Project-18.docx')
+          out = BytesIO()
+          with ZipFile(dossier) as source, ZipFile(out, 'w') as target:
+              for info in source.infolist():
+                  data = source.read(info)
+                  if info.filename == 'word/_rels/document.xml.rels':
+                      assert data.count(old.encode()) == 1
+                      data = data.replace(old.encode(), new.encode())
+                  if info.filename == 'word/document.xml':
+                      for label in ('Kịch bản thuyết trình', 'Kịch bản demo và ghi chú thuyết trình'):
+                          assert data.count(label.encode()) == 1
+                          data = data.replace(label.encode(), 'Slide bảo vệ'.encode())
+                  target.writestr(info, data)
+          with ZipFile(out) as check:
+              assert check.testzip() is None
+          dossier.write_bytes(out.getvalue())
+          PY
+          git rm -- deliverables/DoNgocTu-TranDucHiep-KichBanThuyetTrinh.docx deliverables/Tuhib-34-Cau-Hoi-On-Bao-Ve.docx docs/DEMO_SCRIPT_AND_SPEAKER_NOTES.md scripts/build_report.py scripts/build_report_pdf.py scripts/build_slides.py
+          git add -- docs/GROUP_FORMS_TEMPLATE.md deliverables/Tuhib-Ho-So-Nhom-Project-18.docx
+          git diff --cached --check
+          git diff --cached --name-status
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Remove Tuhib presentation drafts and document build scripts'
+          git push origin HEAD:refs/heads/main
