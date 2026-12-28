@@ -6,7 +6,7 @@
 **Nhóm thực hiện:** Đỗ Ngọc Tú (`12424032`) & Trần Đức Hiệp (`12424010`)  
 **Mô hình phục vụ:** `tuhib-raisin-1-fe3677bd45ef` (`alpha_0.01`, `final_seed = 42`)
 
-> Đây là bản Markdown đồng bộ số liệu với báo cáo chính thức tại `deliverables/DoNgocTu-TranDucHiep-BaoCao.docx` và `.pdf` để đọc/duyệt nhanh trên GitHub.
+> Đây là bản Markdown đồng bộ số liệu với báo cáo chính thức tại `deliverables/TranDucHiep-DoNgocTu-BaoCao.docx` và `.pdf` để đọc/duyệt nhanh trên GitHub.
 
 ---
 
@@ -47,7 +47,7 @@ Trong 23 ứng viên (575 lượt fit), cây quyết định cắt tỉa `ccp_al
 - **Hiệu năng API (`reports/performance.json`, CPU `Intel Core i7-14650HX`, Node `v26.13.1`, lặp mẫu thật `r0239`):**
   - `batch_size = 1`: median `0.513 ms`, **p95 `0.952 ms`** (min `0.413 ms`, max `0.956 ms`).
   - `batch_size = 1000`: median `4.502 ms`, **p95 `6.362 ms`** (min `3.845 ms`, max `7.363 ms`).
-- **Kiểm thử tự động:** `10/10` Python unittest · `8/8` frontend · `9/9` backend · `tsc --noEmit` + `vite build` · chụp ảnh thật desktop (`1440×920`) & mobile (`375×812`) không tràn ngang.
+- **Kiểm thử tự động:** `10/10` Python unittest · `8/8` frontend · `10/10` backend, tổng `28/28` · `tsc --noEmit` + `vite build` · chụp ảnh thật desktop (`1440×920`) & mobile (`375×812`) không tràn ngang.
 - **Tái lập cô lập & máy thứ hai:** Đạt `7/7` phép kiểm trong thư mục sạch cô lập trên cùng máy (`reports/reproduction.json`). Lần chạy tự động trên Ubuntu và Windows cũng đạt cả hai job tại commit `1cd99e5`. Biên bản máy vật lý thứ hai còn chờ thông tin, log và chữ ký của nhóm. [Kết quả GitHub Actions](https://github.com/Tudu2506/tuhib-raisin-project18/actions/runs/52128756112)
 
 ## 4. Giới hạn & Khai báo sử dụng AI

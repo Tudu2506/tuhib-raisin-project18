@@ -1,6 +1,6 @@
 # Biểu mẫu Hồ sơ Nhóm — Tuhib (Project 18)
 
-> **Trạng thái hồ sơ:** Các mục phân công, nhật ký, tự đánh giá và diễn tập được điền theo kịch bản minh họa. Kết quả kiểm thử và tái lập có dẫn chứng riêng. Hai thành viên cần xác nhận thông tin cá nhân, thời gian và chữ ký trước khi dùng làm hồ sơ chính thức.
+> **Trạng thái hồ sơ:** Hồ sơ ghi phân công và thời lượng dự kiến, cùng kết quả kiểm thử có dẫn chứng. Hai thành viên xác nhận phần việc thực hiện, giờ đã làm, kết quả diễn tập và chữ ký trước khi nộp.
 
 ## 1. Thông tin nhóm
 
@@ -19,7 +19,7 @@
 
 ## 2. Bảng phân công công việc (đảm bảo cả hai cùng làm ML và Web/Báo cáo)
 
-> Phân công dưới đây là đề xuất theo nội dung nhật ký minh họa. Các tệp ở cột cuối là đầu ra của dự án.
+> Bảng dưới đây ghi phân công dự kiến. Các tệp ở cột cuối là đầu ra của dự án để đối chiếu.
 
 | Hạng mục | Đỗ Ngọc Tú (`12424032`) | Trần Đức Hiệp (`12424010`) | Đầu ra đối chiếu |
 |---|---|---|---|
@@ -33,23 +33,23 @@
 
 ## 3. Nhật ký thực hiện 6 tuần
 
-> **Bản minh họa.** Tên người gắn với từng việc, thứ tự tuần và số giờ trong bảng là giả định. Kết quả dự án có thể đối chiếu qua các liên kết bên dưới. Khi nộp, hai thành viên xác nhận lại phân công, thời gian và minh chứng cá nhân.
+> **Xác nhận nhật ký.** Tên trong bảng thể hiện phân công dự kiến. Dấu gạch ngang ở cột giờ thực tế là mục chờ đối chiếu. Các liên kết bên dưới ghi kết quả ở cấp dự án.
 
-| Tuần | Người thực hiện (giả định) | Công việc | Giờ dự kiến (mẫu) | Giờ ghi nhận (mô phỏng) | Kết quả để đối chiếu |
+| Tuần | Người phụ trách | Công việc | Giờ dự kiến | Giờ thực tế | Kết quả để đối chiếu |
 |---|---|---|---:|---:|---|
-| 1 | Trần Đức Hiệp | Xác định bài toán, tìm bộ UCI Raisin và mô tả 7 đặc trưng. | 3 | 3 | Chốt hai lớp Kecimen và Besni, nguồn dữ liệu và phạm vi đầu vào dạng bảng. |
-| 1 | Đỗ Ngọc Tú | Phác thảo quy trình huấn luyện, API và kịch bản demo. | 3 | 4 | Xác định luồng Python xuất mô hình, Node.js dự đoán và React hiển thị. |
-| 2 | Trần Đức Hiệp | Kiểm tra chất lượng dữ liệu, khám phá phân phối và chia tập. | 5 | 6 | Đối chiếu 900 mẫu, chia phân tầng thành 720 mẫu phát triển và 180 mẫu test. |
-| 2 | Đỗ Ngọc Tú | Chuẩn bị mô hình đối chứng và chọn mẫu thật để demo. | 4 | 4 | Có baseline đoán một lớp, cây một lần chia và các mẫu demo từ tập phát triển. |
-| 3 | Trần Đức Hiệp | Huấn luyện cây tự do và cây cắt tỉa, phân tích theo giá trị alpha. | 5 | 6 | So sánh F1 validation và số lá, xem ảnh hưởng của cắt tỉa tới quá khớp. |
-| 3 | Đỗ Ngọc Tú | Chạy các cấu hình Random Forest và tổng hợp số liệu kiểm định chéo. | 5 | 5 | Đối chiếu cây với rừng 50, 100 và 300 cây trên tập phát triển. |
-| 4 | Trần Đức Hiệp | Khóa cấu hình, đánh giá trên tập test và phân tích lỗi. | 4 | 5 | Tính ma trận nhầm lẫn, xác nhận 151/180 mẫu đúng và 29 mẫu sai. |
-| 4 | Đỗ Ngọc Tú | So sánh các chỉ số và chuẩn bị phần giải thích lựa chọn mô hình. | 4 | 4 | Đối chiếu F1-macro, ROC-AUC và lý do chọn cây cắt tỉa 4 lá. |
-| 5 | Trần Đức Hiệp | Kiểm tra quy tắc nhập liệu và cảnh báo ngoài miền. | 4 | 5 | Đối chiếu trường hợp sai hình học với trường hợp dữ liệu hợp lệ nhưng có cảnh báo OOD. |
-| 5 | Đỗ Ngọc Tú | Tích hợp mô hình, kiểm tra luồng dự đoán đơn và CSV, chạy đối chiếu Python–Node.js. | 6 | 7 | Kiểm tra các màn hình demo và đối chiếu kết quả trên 3.192 ca. |
-| 6 | Trần Đức Hiệp | Rà báo cáo và đối chiếu số liệu trong phần phân tích mô hình. | 4 | 5 | Soát ma trận nhầm lẫn, số liệu F1 và giới hạn của tập dữ liệu. |
-| 6 | Đỗ Ngọc Tú | Hoàn thiện slide, chuẩn bị demo và đối chiếu kết quả kiểm thử. | 5 | 6 | Kiểm tra cổng 4000, bộ 28 kiểm thử và tài liệu ôn bảo vệ. |
-| **Tổng** | **Hai thành viên** | | **52** | **60** | **Hiệp 30 giờ, Tú 30 giờ theo mẫu minh họa.** |
+| 1 | Trần Đức Hiệp | Xác định bài toán, tìm bộ UCI Raisin và mô tả 7 đặc trưng. | 3 | — | Chốt hai lớp Kecimen và Besni, nguồn dữ liệu và phạm vi đầu vào dạng bảng. |
+| 1 | Đỗ Ngọc Tú | Phác thảo quy trình huấn luyện, API và kịch bản demo. | 3 | — | Xác định luồng Python xuất mô hình, Node.js dự đoán và React hiển thị. |
+| 2 | Trần Đức Hiệp | Kiểm tra chất lượng dữ liệu, khám phá phân phối và chia tập. | 5 | — | Đối chiếu 900 mẫu, chia phân tầng thành 720 mẫu phát triển và 180 mẫu test. |
+| 2 | Đỗ Ngọc Tú | Chuẩn bị mô hình đối chứng và chọn mẫu thật để demo. | 4 | — | Có baseline đoán một lớp, cây một lần chia và các mẫu demo từ tập phát triển. |
+| 3 | Trần Đức Hiệp | Huấn luyện cây tự do và cây cắt tỉa, phân tích theo giá trị alpha. | 5 | — | So sánh F1 validation và số lá, xem ảnh hưởng của cắt tỉa tới quá khớp. |
+| 3 | Đỗ Ngọc Tú | Chạy các cấu hình Random Forest và tổng hợp số liệu kiểm định chéo. | 5 | — | Đối chiếu cây với rừng 50, 100 và 300 cây trên tập phát triển. |
+| 4 | Trần Đức Hiệp | Khóa cấu hình, đánh giá trên tập test và phân tích lỗi. | 4 | — | Tính ma trận nhầm lẫn, xác nhận 151/180 mẫu đúng và 29 mẫu sai. |
+| 4 | Đỗ Ngọc Tú | So sánh các chỉ số và chuẩn bị phần giải thích lựa chọn mô hình. | 4 | — | Đối chiếu F1-macro, ROC-AUC và lý do chọn cây cắt tỉa 4 lá. |
+| 5 | Trần Đức Hiệp | Kiểm tra quy tắc nhập liệu và cảnh báo ngoài miền. | 4 | — | Đối chiếu trường hợp sai hình học với trường hợp dữ liệu hợp lệ nhưng có cảnh báo OOD. |
+| 5 | Đỗ Ngọc Tú | Tích hợp mô hình, kiểm tra luồng dự đoán đơn và CSV, chạy đối chiếu Python–Node.js. | 6 | — | Kiểm tra các màn hình demo và đối chiếu kết quả trên 3.192 ca. |
+| 6 | Trần Đức Hiệp | Rà báo cáo và đối chiếu số liệu trong phần phân tích mô hình. | 4 | — | Soát ma trận nhầm lẫn, số liệu F1 và giới hạn của tập dữ liệu. |
+| 6 | Đỗ Ngọc Tú | Hoàn thiện slide, chuẩn bị demo và đối chiếu kết quả kiểm thử. | 5 | — | Kiểm tra cổng 4000, bộ 28 kiểm thử và tài liệu ôn bảo vệ. |
+| **Tổng** | **Hai thành viên** | | **52** | **—** | **Giờ dự kiến gồm 25 giờ của Hiệp và 27 giờ của Tú.** |
 
 - [Model Card và số liệu đánh giá](https://github.com/Tudu2506/tuhib-raisin-project18/blob/main/docs/MODEL_CARD.md)
 - [Kết quả kiểm thử trên Ubuntu và Windows](https://github.com/Tudu2506/tuhib-raisin-project18/actions/runs/52223158587)
@@ -58,11 +58,11 @@
 
 ## 4. Tự đánh giá đóng góp cá nhân
 
-> Bảng minh họa cách tự đánh giá dựa trên phần việc được phân công ở mục 2. Tỷ lệ mẫu là số đầu việc giả định hoàn tất, tính trên sáu đầu việc trong nhật ký của mỗi người.
+> Bảng ghi nội dung tự kiểm tra theo phân công dự kiến ở mục 2. Tỷ lệ hoàn thành do từng thành viên xác nhận dựa trên các đầu việc đã thực hiện.
 
 | Tiêu chí | Đỗ Ngọc Tú (`12424032`) | Trần Đức Hiệp (`12424010`) |
 |---|---|---|
-| Mức độ hoàn thành nhiệm vụ (%) | Minh họa 100% (6/6 đầu việc) | Minh họa 100% (6/6 đầu việc) |
+| Mức độ hoàn thành nhiệm vụ (%) | Chờ xác nhận tỷ lệ thực tế. | Chờ xác nhận tỷ lệ thực tế. |
 | Chống rò rỉ và quy tắc chọn mô hình | Nội dung tự kiểm tra gồm nguồn mẫu demo và quy tắc chọn theo F1-macro CV. | Nội dung tự kiểm tra gồm chia 720/180 và khóa cấu hình trước khi mở test. |
 | Chỉ số, ma trận nhầm lẫn và phân tích lỗi | Luyện phân biệt Accuracy, F1-macro và ROC-AUC khi so sánh cây với rừng. | Luyện đọc 151 dự đoán đúng, 29 dự đoán sai và giải thích một mẫu nhầm. |
 | API, kiểm tra dữ liệu, OOD và parity Python–Node | Luyện giải thích luồng HTTP, mô hình JSON và 3.192 ca đối chiếu. | Luyện phân biệt dữ liệu sai trả 422 với dữ liệu ngoài miền trả 200 kèm cảnh báo. |
@@ -87,7 +87,7 @@
 
 ## 6. Biên bản diễn tập
 
-> Đây là lịch diễn tập minh họa. Mốc phút tính từ lúc bắt đầu và dùng để bấm giờ trong buổi diễn tập.
+> Lịch diễn tập dự kiến tính từ phút bắt đầu. Nhóm dùng các mốc này để bấm giờ và ghi thời lượng thực tế.
 
 | Nội dung | Kịch bản và thời lượng dự kiến |
 |---|---|
