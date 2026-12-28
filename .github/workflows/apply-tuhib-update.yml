@@ -1,0 +1,50 @@
+name: Apply verified Tuhib update
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  apply:
+    if: github.repository == 'Tudu2506/tuhib-raisin-project18' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify and apply the staged update
+        run: |
+          git fetch --no-tags origin refs/heads/tuhib-deliverables-sync
+          python3 - <<'PY'
+          import base64, gzip, hashlib, subprocess
+          parts = [subprocess.check_output(['git', 'show', f'FETCH_HEAD:.tuhib-sync/part-{n}.txt']) for n in range(1, 5)]
+          print('Part lengths:', [len(b''.join(part.split())) for part in parts])
+          payload = base64.b64decode(b''.join(b''.join(part.split()) for part in parts), validate=True)
+          assert hashlib.sha256(payload).hexdigest() == '36f844fc416ead5b8d89c7130d51e05f7c30e0e5f752a7141d3076f6170a6452'
+          patch = gzip.decompress(payload)
+          subprocess.run(['git', 'apply', '--check', '--index', '-'], input=patch, check=True)
+          subprocess.run(['git', 'apply', '--index', '-'], input=patch, check=True)
+          expected = {
+              'README.md': '5b8e8890073319452a29bec2a42559f34310f829',
+              'deliverables/DoNgocTu-TranDucHiep-BaoCao.pdf': 'fb4c1f95ed6339fff44deabddfc812d24d9e71e0',
+              'deliverables/DoNgocTu-TranDucHiep-KichBanThuyetTrinh.docx': '8e079ac023af9d935327f542a8d8b3d9acde794a',
+              'deliverables/TranDucHiep-DoNgocTu-BaoCao.docx': '39eeb8d1a2ed5707677527e2b0b3dc732634d777',
+              'deliverables/Tuhib_Slide_BaoVe_12Slide.pptx': '5a3b807557a7eaff64ce839fec4e3f25193509e9',
+              'docs/BAO_CAO_TUHIB.md': 'a79b2d05cdadf8d0b8c23c26997ce15553e566b8',
+              'docs/DEMO_SCRIPT_AND_SPEAKER_NOTES.md': 'c05fd5d7da0e8fd16151b9e11798df275ab7f20f',
+              'docs/GROUP_FORMS_TEMPLATE.md': '124afc2c04ef6427e57d39829a81f39297157f12',
+              'docs/KE_HOACH_VA_RUBRIC.md': '98cd70dc6741e94d26a3c21b8d2688523a491665',
+              'docs/MODEL_CARD.md': 'a665f21a9f1f28eb2dd50f85be0bb829a5410436',
+          }
+          changed = set(subprocess.check_output(['git', 'diff', '--cached', '--name-only'], text=True).splitlines())
+          assert changed == set(expected), changed
+          for file, blob in expected.items():
+              actual = subprocess.check_output(['git', 'rev-parse', ':' + file], text=True).strip()
+              assert actual == blob, file
+          print('Verified all ten updated files.')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync updated Tuhib deliverables and documentation'
+          git push origin HEAD:refs/heads/main
