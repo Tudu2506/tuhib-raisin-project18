@@ -29,7 +29,7 @@
 | Đánh giá test và phân tích lỗi | Đối chiếu metric và chuẩn bị phần so sánh mô hình | Đọc ma trận nhầm lẫn, rà lỗi và độ quan trọng đặc trưng | [Đánh giá test](../reports/evaluation.json) |
 | Backend API, OOD và parity | Tích hợp mô hình JSON, chạy đối chiếu Python–Node.js | Kiểm tra trường hợp sai hình học và cảnh báo ngoài miền | [API](../backend/src/app.js), [kết quả parity](../reports/parity.json) |
 | Web và kiểm thử tự động | Chuẩn bị giao diện mẫu đơn, lô CSV và luồng demo | Rà dữ liệu đầu vào và kết quả các ca kiểm thử | [Giao diện](../frontend/), [GitHub Actions](https://github.com/Tudu2506/tuhib-raisin-project18/actions/runs/52252668093) |
-| Báo cáo, slide và diễn tập | Phụ trách phần demo, slide 8–12 và ôn vấn đáp | Rà báo cáo, chuẩn bị phần trình bày slide 1–7 | [Kịch bản thuyết trình](DEMO_SCRIPT_AND_SPEAKER_NOTES.md), [commit cập nhật tài liệu](https://github.com/Tudu2506/tuhib-raisin-project18/commit/4df130bff6407161458d23caa0e9123cd1203519) |
+| Báo cáo, slide và diễn tập | Phụ trách phần demo, slide 8–12 và ôn vấn đáp | Rà báo cáo, chuẩn bị phần trình bày slide 1–7 | [Slide bảo vệ](../deliverables/Tuhib_Slide_BaoVe_12Slide.pptx), [commit cập nhật tài liệu](https://github.com/Tudu2506/tuhib-raisin-project18/commit/4df130bff6407161458d23caa0e9123cd1203519) |
 
 ## 3. Nhật ký thực hiện 6 tuần
 
@@ -54,7 +54,7 @@
 - [Model Card và số liệu đánh giá](https://github.com/Tudu2506/tuhib-raisin-project18/blob/main/docs/MODEL_CARD.md)
 - [Kết quả kiểm thử trên Ubuntu và Windows](https://github.com/Tudu2506/tuhib-raisin-project18/actions/runs/52223158587)
 - [Commit cập nhật slide, báo cáo Word và bộ câu hỏi](https://github.com/Tudu2506/tuhib-raisin-project18/commit/4df130bff6407161458d23caa0e9123cd1203519)
-- [Kịch bản demo và ghi chú thuyết trình](https://github.com/Tudu2506/tuhib-raisin-project18/blob/main/docs/DEMO_SCRIPT_AND_SPEAKER_NOTES.md)
+- [Slide bảo vệ](../deliverables/Tuhib_Slide_BaoVe_12Slide.pptx)
 
 ## 4. Tự đánh giá đóng góp cá nhân
 
